@@ -8,6 +8,8 @@ import { visualizer } from 'rollup-plugin-visualizer'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
+    // 部署路径：GitHub Pages 项目站点用 '/shop-admin/'，本地开发用 '/'
+    base: mode === 'production' ? '/shop-admin/' : '/',
     plugins: [
       vue(),
       // gzip 压缩：生产环境生成 .gz 文件，部署时配合 Nginx gzip_static 可大幅减少传输体积
